@@ -3,8 +3,12 @@
 Vetrina navigabile dell'interfaccia di **Commesse_AI**, il controller di marginalita'
 per commessa. Gira interamente nel browser: nessun server, nessun database.
 
-**Tutti i dati sono inventati.** Clienti, commesse, risorse, importi e spese generali
-sono fittizi e non corrispondono ad alcuna informazione reale.
+Lo scenario: l'agenzia **QuestionMark** segue otto commesse per quattro clienti del
+settore avicolo e food.
+
+**Tutti i dati sono inventati.** Le aziende clienti (Avicola San Rocco, Valmarecchia
+Carni, Bio Corte Verde, Conero Food) sono di fantasia e non si riferiscono a societa'
+reali; lo stesso vale per commesse, risorse, importi, ore e spese generali.
 
 ## Cosa si vede
 

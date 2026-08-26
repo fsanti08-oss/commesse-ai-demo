@@ -229,8 +229,11 @@ function calcolaInsights(commessa) {
   const senzaCosto = pl.dettaglio_ore.filter(r => !r.costo_orario_usato);
   if (senzaCosto.length) {
     const oreSenza = senzaCosto.reduce((s, r) => s + r.ore, 0);
-    ins.push({ tipo: 'warning', icon: 'person_off', titolo: `${senzaCosto.length} risorse senza costo orario`,
-      messaggio: `${fmtOre(oreSenza)} ore non valorizzate. Il primo margine e' sottostimato del costo interno di queste risorse. Configura i costi orari in Forza Lavoro.` });
+    const n = senzaCosto.length;
+    const titolo = n === 1 ? '1 risorsa senza costo orario' : `${n} risorse senza costo orario`;
+    const labelRis = n === 1 ? 'questa risorsa' : 'queste risorse';
+    ins.push({ tipo: 'warning', icon: 'person_off', titolo,
+      messaggio: `${fmtOre(oreSenza)} ore non valorizzate. Il primo margine e' sottostimato del costo interno di ${labelRis}. Configura i costi orari in Forza Lavoro.` });
   }
 
   // 8 — tipologie over budget

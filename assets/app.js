@@ -79,7 +79,9 @@ function viewLogin() {
         <div style="font-size:28px; font-weight:800; letter-spacing:-0.5px; margin-bottom:4px; color:var(--black);">
           Commesse<span style="color:var(--gold);">_</span>AI
         </div>
-        <p style="font-size:12px; color:var(--text-muted); margin-bottom:28px;">Controller per commessa</p>
+        <p style="font-size:12px; color:var(--text-muted); margin-bottom:6px;">Controller per commessa</p>
+        <div style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1.2px;
+                    color:var(--gold-dark); margin-bottom:26px;">${AGENZIA}</div>
         <div class="alert-banner warning" style="margin-bottom:16px; font-size:11px; padding:10px 14px; text-align:left;">
           <span class="material-symbols-outlined" style="font-size:16px;">science</span>
           Demo pubblica &mdash; credenziali gia' compilate, premi Accedi.
@@ -138,7 +140,9 @@ function viewClienti() {
           <div style="font-size:28px; font-weight:800; letter-spacing:-0.5px; color:var(--black);">
             Commesse<span style="color:var(--gold);">_</span>AI
           </div>
-          <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">Controller per commessa &middot; ${CLIENTI.length} clienti</p>
+          <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">
+            <span style="font-weight:700; color:var(--gold-dark);">${AGENZIA}</span>
+            &middot; controller per commessa &middot; ${CLIENTI.length} clienti</p>
         </div>
         <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
           <a href="#/portfolio" class="btn-gold"><span class="material-symbols-outlined" style="font-size:16px;">leaderboard</span> Portfolio</a>
@@ -944,7 +948,7 @@ function viewRisorse() {
         <span class="material-symbols-outlined" style="font-size:14px;">arrow_back</span> Clienti</a>
       <h1 style="font-size:24px; font-weight:800; letter-spacing:-0.5px; margin-bottom:4px;">Forza Lavoro</h1>
       <p style="font-size:13px; color:var(--text-muted); margin-bottom:24px;">
-        ${RISORSE.length} risorse &middot; il costo orario valorizza le ore ClickUp nel primo margine</p>
+        ${RISORSE.length} risorse ${esc(AGENZIA)} &middot; il costo orario valorizza le ore ClickUp nel primo margine</p>
 
       ${senzaCosto ? `<div class="alert-banner warning">
         <span class="material-symbols-outlined">person_off</span>
@@ -1015,7 +1019,7 @@ function viewSG() {
         <span class="material-symbols-outlined" style="font-size:14px;">arrow_back</span> Clienti</a>
       <h1 style="font-size:24px; font-weight:800; letter-spacing:-0.5px; margin-bottom:4px;">Spese Generali ${ANNO}</h1>
       <p style="font-size:13px; color:var(--text-muted); margin-bottom:24px;">
-        Pool di struttura ribaltato sulle commesse secondo il driver scelto</p>
+        Struttura ${esc(AGENZIA)} &middot; pool ribaltato sulle commesse secondo il driver scelto</p>
 
       <div class="kpi-grid animate-in delay-1" style="grid-template-columns:repeat(3,1fr); margin-bottom:24px;">
         <div class="kpi-card" data-type="sg">

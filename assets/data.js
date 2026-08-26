@@ -1,10 +1,13 @@
 /* Commesse_AI — DEMO STATICA
    ============================================================
-   Dataset interamente FITTIZIO. Clienti, commesse, risorse e importi
-   sono inventati e non corrispondono ad alcun dato reale.
+   Dataset interamente FITTIZIO.
+   L'agenzia (QuestionMark) gestisce commesse per clienti del settore
+   avicolo e food: le aziende clienti sono INVENTATE e non corrispondono
+   ad alcuna societa' reale, cosi' come importi, ore e margini.
    La struttura replica lo schema di models.py del progetto originale.
    ============================================================ */
 
+const AGENZIA = 'QuestionMark';
 const ANNO = 2026;
 
 const AREE = [
@@ -18,25 +21,25 @@ const AREE = [
 
 const area = (code) => AREE.find(a => a.code === code);
 
-/* --- Forza lavoro: costi orari interni --- */
+/* --- Forza lavoro QuestionMark: costi orari interni --- */
 const RISORSE = [
-  { id: 1,  nome: 'Elena',    cognome: 'Marchetti', ruolo: 'Art Director',        costo_orario: 38.00 },
+  { id: 1,  nome: 'Elena',    cognome: 'Marchetti', ruolo: 'Art Director',         costo_orario: 38.00 },
   { id: 2,  nome: 'Davide',   cognome: 'Ferri',     ruolo: 'Social Media Manager', costo_orario: 29.50 },
-  { id: 3,  nome: 'Sara',     cognome: 'Bonomi',    ruolo: 'Copywriter',          costo_orario: 27.00 },
-  { id: 4,  nome: 'Luca',     cognome: 'Antonelli', ruolo: 'Lead Developer',      costo_orario: 41.00 },
-  { id: 5,  nome: 'Chiara',   cognome: 'Rossetti',  ruolo: 'Account Manager',     costo_orario: 33.50 },
-  { id: 6,  nome: 'Marco',    cognome: 'Vitale',    ruolo: 'Motion Designer',     costo_orario: 31.00 },
-  { id: 7,  nome: 'Giulia',   cognome: 'Ferraro',   ruolo: 'Project Manager',     costo_orario: 36.00 },
-  { id: 8,  nome: 'Tommaso',  cognome: 'Neri',      ruolo: 'Junior Designer',     costo_orario: 22.00 },
-  { id: 9,  nome: 'Ilaria',   cognome: 'Costa',     ruolo: 'SEO Specialist',      costo_orario: 34.00 },
-  { id: 10, nome: 'Federico', cognome: 'Bandini',   ruolo: 'Web Developer',       costo_orario: 39.00 },
-  { id: 11, nome: 'Anna',     cognome: 'Bellini',   ruolo: 'Store Supervisor',    costo_orario: 0 },
+  { id: 3,  nome: 'Sara',     cognome: 'Bonomi',    ruolo: 'Copywriter',           costo_orario: 27.00 },
+  { id: 4,  nome: 'Luca',     cognome: 'Antonelli', ruolo: 'Lead Developer',       costo_orario: 41.00 },
+  { id: 5,  nome: 'Chiara',   cognome: 'Rossetti',  ruolo: 'Account Manager',      costo_orario: 33.50 },
+  { id: 6,  nome: 'Marco',    cognome: 'Vitale',    ruolo: 'Motion Designer',      costo_orario: 31.00 },
+  { id: 7,  nome: 'Giulia',   cognome: 'Ferraro',   ruolo: 'Project Manager',      costo_orario: 36.00 },
+  { id: 8,  nome: 'Tommaso',  cognome: 'Neri',      ruolo: 'Junior Designer',      costo_orario: 22.00 },
+  { id: 9,  nome: 'Ilaria',   cognome: 'Costa',     ruolo: 'SEO Specialist',       costo_orario: 34.00 },
+  { id: 10, nome: 'Federico', cognome: 'Bandini',   ruolo: 'Web Developer',        costo_orario: 39.00 },
+  { id: 11, nome: 'Anna',     cognome: 'Bellini',   ruolo: 'Field Supervisor',     costo_orario: 0 },
 ];
 
 const risorsa = (id) => RISORSE.find(r => r.id === id);
 const nomeRisorsa = (id) => { const r = risorsa(id); return r ? `${r.nome} ${r.cognome}` : 'N/A'; };
 
-/* --- Spese generali dell'anno --- */
+/* --- Spese generali di struttura dell'anno --- */
 const SPESE_GENERALI = {
   anno: ANNO,
   driver: 'ricavi',
@@ -52,12 +55,12 @@ const SPESE_GENERALI = {
   ],
 };
 
-/* --- Clienti --- */
+/* --- Clienti: aziende avicole / food, tutte di fantasia --- */
 const CLIENTI = [
-  { id: 1, nome: 'Marlengo Spa',  codice: 'MRL' },
-  { id: 2, nome: 'Vertico Group', codice: 'VRT' },
-  { id: 3, nome: 'Nordest Food',  codice: 'NEF' },
-  { id: 4, nome: 'Casa Lumen',    codice: 'CSL' },
+  { id: 1, nome: 'Avicola San Rocco',  codice: 'ASR' },
+  { id: 2, nome: 'Valmarecchia Carni', codice: 'VLM' },
+  { id: 3, nome: 'Bio Corte Verde',    codice: 'BCV' },
+  { id: 4, nome: 'Conero Food',        codice: 'CNF' },
 ];
 
 /* --- Commesse ---
@@ -68,13 +71,13 @@ const CLIENTI = [
 */
 const COMMESSE = [
   {
-    id: 1, cliente_id: 1, codice: '26/01', nome: 'Marlengo Digital 360', anno: ANNO,
+    id: 1, cliente_id: 1, codice: '26/01', nome: 'San Rocco Digital 360', anno: ANNO,
     areas: ['SOCIAL_DIGITAL'],
     consuntivo: [
-      { tipologia: 'Fee gestione social', ricavi: 72000, costi: 0 },
-      { tipologia: 'Adv Meta / Google',   ricavi: 48000, costi: 39500 },
-      { tipologia: 'Produzione video',    ricavi: 21500, costi: 14200 },
-      { tipologia: 'Fotografia',          ricavi:  9800, costi:  6400 },
+      { tipologia: 'Fee gestione social',      ricavi: 72000, costi:     0 },
+      { tipologia: 'Adv Meta / Google',        ricavi: 48000, costi: 39500 },
+      { tipologia: 'Produzione video ricette', ricavi: 21500, costi: 14200 },
+      { tipologia: 'Food photography',         ricavi:  9800, costi:  6400 },
     ],
     ore: [
       { risorsa_id: 2, ore: 320 },
@@ -84,24 +87,24 @@ const COMMESSE = [
       { risorsa_id: 7, ore:  60 },
     ],
     budget: [
-      { codice: 'FEE',   descrizione: 'Fee gestione',        ricavi_cliente: 70000, costi_previsti: 22000 },
-      { codice: 'MEDIA', descrizione: 'Investimento media',  ricavi_cliente: 55000, costi_previsti: 44000 },
+      { codice: 'FEE',   descrizione: 'Fee gestione',         ricavi_cliente: 70000, costi_previsti: 22000 },
+      { codice: 'MEDIA', descrizione: 'Investimento media',   ricavi_cliente: 55000, costi_previsti: 44000 },
       { codice: 'PROD',  descrizione: 'Produzione contenuti', ricavi_cliente: 25000, costi_previsti: 16000 },
     ],
     mapping: {
       FEE:   ['Fee gestione social'],
       MEDIA: ['Adv Meta / Google'],
-      PROD:  ['Produzione video', 'Fotografia'],
+      PROD:  ['Produzione video ricette', 'Food photography'],
     },
   },
   {
-    id: 2, cliente_id: 1, codice: '26/02', nome: 'Marlengo Rebranding', anno: ANNO,
+    id: 2, cliente_id: 1, codice: '26/02', nome: 'San Rocco Rebranding Linea Bio', anno: ANNO,
     areas: ['GRAFICA_ADV'],
     consuntivo: [
-      { tipologia: 'Progetto identità',   ricavi: 34000, costi:     0 },
-      { tipologia: 'Stampa materiali',    ricavi: 18500, costi: 24900 },
-      { tipologia: 'Consulenza naming',   ricavi:  6000, costi: 12200 },
-      { tipologia: 'Affissioni',          ricavi: 12000, costi: 15800 },
+      { tipologia: 'Progetto identità Linea Bio', ricavi: 34000, costi:     0 },
+      { tipologia: 'Stampa materiali GDO',        ricavi: 18500, costi: 24900 },
+      { tipologia: 'Consulenza naming',           ricavi:  6000, costi: 12200 },
+      { tipologia: 'Affissioni',                  ricavi: 12000, costi: 15800 },
     ],
     ore: [
       { risorsa_id: 1,  ore: 210 },
@@ -115,18 +118,18 @@ const COMMESSE = [
       { codice: 'EXT',    descrizione: 'Consulenze esterne',  ricavi_cliente:  6000, costi_previsti:  5000 },
     ],
     mapping: {
-      IDENT:  ['Progetto identità'],
-      STAMPA: ['Stampa materiali', 'Affissioni'],
+      IDENT:  ['Progetto identità Linea Bio'],
+      STAMPA: ['Stampa materiali GDO', 'Affissioni'],
       EXT:    ['Consulenza naming'],
     },
   },
   {
-    id: 3, cliente_id: 1, codice: '26/03', nome: 'Marlengo Corner GDO', anno: ANNO,
+    id: 3, cliente_id: 1, codice: '26/03', nome: 'San Rocco Corner GDO', anno: ANNO,
     areas: ['CORNER', 'STORE'],
     consuntivo: [
-      { tipologia: 'Allestimento corner', ricavi: 88000, costi: 51000 },
-      { tipologia: 'Personale store',     ricavi: 24000, costi: 19600 },
-      { tipologia: 'Materiali POP',       ricavi: 14500, costi:  9100 },
+      { tipologia: 'Allestimento corner GDO', ricavi: 88000, costi: 51000 },
+      { tipologia: 'Personale degustazioni',  ricavi: 24000, costi: 19600 },
+      { tipologia: 'Materiali POP',           ricavi: 14500, costi:  9100 },
     ],
     ore: [
       { risorsa_id: 5,  ore: 120 },
@@ -138,7 +141,7 @@ const COMMESSE = [
     mapping: {},
   },
   {
-    id: 4, cliente_id: 2, codice: '26/04', nome: 'Vertico E-commerce Platform', anno: ANNO,
+    id: 4, cliente_id: 2, codice: '26/04', nome: 'Valmarecchia E-commerce Carni', anno: ANNO,
     areas: ['WEB'],
     consuntivo: [
       { tipologia: 'Sviluppo piattaforma', ricavi: 165000, costi: 62000 },
@@ -163,12 +166,12 @@ const COMMESSE = [
     },
   },
   {
-    id: 5, cliente_id: 2, codice: '26/05', nome: 'Vertico SEO & Content', anno: ANNO,
+    id: 5, cliente_id: 2, codice: '26/05', nome: 'Valmarecchia SEO & Content', anno: ANNO,
     areas: ['SOCIAL_DIGITAL', 'WEB'],
     consuntivo: [
-      { tipologia: 'Fee SEO',            ricavi: 48000, costi:     0 },
-      { tipologia: 'Content produzione', ricavi: 26000, costi: 11400 },
-      { tipologia: 'Link building',      ricavi: 12000, costi:  9800 },
+      { tipologia: 'Fee SEO',           ricavi: 48000, costi:     0 },
+      { tipologia: 'Content e ricette', ricavi: 26000, costi: 11400 },
+      { tipologia: 'Digital PR',        ricavi: 12000, costi:  9800 },
     ],
     ore: [
       { risorsa_id: 9, ore: 380 },
@@ -179,7 +182,7 @@ const COMMESSE = [
     mapping: {},
   },
   {
-    id: 6, cliente_id: 3, codice: '26/06', nome: 'Nordest Food Packaging', anno: ANNO,
+    id: 6, cliente_id: 3, codice: '26/06', nome: 'Bio Corte Verde Packaging', anno: ANNO,
     areas: ['GRAFICA_ADV'],
     consuntivo: [
       { tipologia: 'Design packaging',      ricavi: 46000, costi:  4200 },
@@ -195,7 +198,7 @@ const COMMESSE = [
     mapping: {},
   },
   {
-    id: 7, cliente_id: 3, codice: '26/07', nome: 'Nordest Food Trade Marketing', anno: ANNO,
+    id: 7, cliente_id: 3, codice: '26/07', nome: 'Bio Corte Verde Trade Marketing', anno: ANNO,
     areas: ['CORNER'],
     consuntivo: [
       { tipologia: 'Attivazioni punto vendita', ricavi: 58000, costi: 41200 },
@@ -210,11 +213,11 @@ const COMMESSE = [
     mapping: {},
   },
   {
-    id: 8, cliente_id: 4, codice: '26/08', nome: 'Casa Lumen Web Restyling', anno: ANNO,
+    id: 8, cliente_id: 4, codice: '26/08', nome: 'Conero Food Web Restyling', anno: ANNO,
     areas: ['WEB'],
     consuntivo: [
-      { tipologia: 'Restyling sito',      ricavi: 52000, costi: 8500 },
-      { tipologia: 'Fotografia interni',  ricavi:  9000, costi: 7200 },
+      { tipologia: 'Restyling sito',          ricavi: 52000, costi: 8500 },
+      { tipologia: 'Fotografia stabilimento', ricavi:  9000, costi: 7200 },
     ],
     ore: [
       { risorsa_id: 10, ore: 260 },
