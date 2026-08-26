@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commesse_AI — Demo</title>
+    <meta name="description" content="Demo statica di Commesse_AI: controller di marginalita' per commessa. Dati fittizi, nessun backend.">
+    <meta name="theme-color" content="#1A1A1A">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap">
+
+    <script src="https://cdn.plot.ly/plotly-2.35.0.min.js" charset="utf-8"></script>
+    <link rel="stylesheet" href="assets/dashboard.css">
+</head>
+<body>
+
+<!-- Splash screen (identico a templates/base.html) -->
+<div id="splashScreen">
+    <div class="splash-inner">
+        <div class="splash-title">
+            <span class="splash-brand">Commesse</span><span class="splash-underscore">_</span><span class="splash-ai">AI</span>
+        </div>
+        <div class="splash-loader"><div class="splash-loader-bar"></div></div>
+    </div>
+</div>
+<style>
+    #splashScreen {
+        position: fixed; inset: 0; z-index: 99999;
+        background: linear-gradient(160deg, #FAF8F0 0%, #F5F1E3 40%, #EDE8D6 100%);
+        display: flex; align-items: center; justify-content: center;
+        transition: opacity 0.5s cubic-bezier(0.4,0,0.2,1), visibility 0.5s;
+    }
+    .splash-inner { display: flex; flex-direction: column; align-items: center; animation: splashFadeIn 0.5s ease-out; }
+    .splash-title { font-family: 'Montserrat', system-ui, sans-serif; font-size: 36px; font-weight: 900; letter-spacing: -1px; line-height: 1; }
+    .splash-brand, .splash-ai { color: #1A1A1A; }
+    .splash-underscore { color: #C5A832; }
+    .splash-loader { margin-top: 20px; width: 48px; height: 3px; border-radius: 3px; background: rgba(197,168,50,0.15); overflow: hidden; }
+    .splash-loader-bar { width: 50%; height: 100%; border-radius: 3px; background: #C5A832; animation: splashSlide 1s cubic-bezier(0.4,0,0.2,1) infinite; }
+    @keyframes splashSlide { 0% { transform: translateX(-120%); } 100% { transform: translateX(280%); } }
+    @keyframes splashFadeIn { 0% { opacity: 0; transform: translateY(6px); } 100% { opacity: 1; transform: translateY(0); } }
+</style>
+<script>
+(function(){
+    var s = document.getElementById('splashScreen');
+    if (!s) return;
+    setTimeout(function(){
+        s.style.opacity = '0'; s.style.visibility = 'hidden';
+        setTimeout(function(){ s.remove(); }, 400);
+    }, 1200);
+})();
+</script>
+
+<div id="app"></div>
+
+<div class="demo-ribbon">
+    <span class="material-symbols-outlined">science</span>
+    <span><strong>DEMO STATICA</strong> &mdash; interfaccia reale di Commesse_AI su dati completamente inventati.
+    Niente backend, niente database: calcoli rifatti nel browser.</span>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
